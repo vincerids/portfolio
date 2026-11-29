@@ -132,31 +132,126 @@ body {
   font-size: 0.95rem;
 }
 
-.projects {
+.projects-list {
   list-style: none;
   display: grid;
   gap: 12px;
 }
 
 .project {
-  display: block;
   background-color: var(--surface-color);
   padding: 20px;
   border-radius: 8px;
   border: 1px solid #262626;
   color: var(--text-color);
-  text-decoration: none;
+}
+
+.project-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .project-title {
   font-size: 1.125rem;
   font-weight: 700;
-  margin-bottom: 8px;
 }
 
 .project-text {
   color: var(--muted-color);
   font-size: 0.95rem;
+  margin-top: 8px;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.btn-small,
+.btn-outline {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--accent-color);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-small {
+  background-color: var(--accent-color);
+  color: var(--bg-color);
+}
+
+.btn-small:hover {
+  background-color: #3a3a3a;
+  color: var(--text-color);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  color: var(--text-color);
+}
+
+.btn-outline:hover {
+  background-color: var(--accent-color);
+  color: var(--bg-color);
+  transform: translateY(-2px);
+}
+
+.project-notice {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.project-notice summary {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid #d6a94f;
+  border-radius: 50%;
+  color: #d6a94f;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: help;
+  list-style: none;
+}
+
+.project-notice summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-tooltip {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 1;
+  width: min(320px, calc(100vw - 80px));
+  padding: 12px 14px;
+  border: 1px solid #444;
+  border-radius: 8px;
+  background-color: #252525;
+  color: var(--text-color);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.project-notice:hover .project-tooltip,
+.project-notice:focus-within .project-tooltip,
+.project-notice[open] .project-tooltip {
+  visibility: visible;
+  opacity: 1;
 }
 
 .project-cta {
