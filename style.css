@@ -209,22 +209,45 @@ body {
 }
 
 .project-notice summary {
-  display: grid;
-  width: 22px;
-  height: 22px;
-  place-items: center;
-  border: 1px solid #d6a94f;
-  border-radius: 50%;
-  color: #d6a94f;
-  font-size: 0.85rem;
-  font-weight: 700;
-  line-height: 1;
-  cursor: help;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 1px solid #3a3a3a;
+  border-radius: 999px;
+  background-color: #202020;
+  color: var(--muted-color);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
   list-style: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.project-notice summary::marker {
+  content: "";
 }
 
 .project-notice summary::-webkit-details-marker {
   display: none;
+}
+
+.project-notice summary:hover,
+.project-notice summary:focus-visible {
+  border-color: #d6a94f;
+  background-color: #29261f;
+  color: var(--text-color);
+}
+
+.project-notice summary:focus-visible {
+  outline: 2px solid #d6a94f;
+  outline-offset: 3px;
+}
+
+.project-notice-icon {
+  color: #d6a94f;
+  font-size: 0.95rem;
+  line-height: 1;
 }
 
 .project-tooltip {
