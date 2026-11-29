@@ -204,3 +204,67 @@ body {
 .btn:active {
   transform: translateY(0);
 }
+
+/* Стили для проектов */
+.projects-list {
+  list-style: none;
+  padding: 0;
+}
+
+.project {
+  background: #1e1e1e; /* Темный фон для карточки проекта */
+  padding: 24px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #333;
+}
+
+.project-title {
+  margin-top: 0;
+  color: #fff;
+}
+
+.project-text {
+  color: #aaa;
+  line-height: 1.6;
+}
+
+.project-links {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.btn-small {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #fff;
+  color: #000;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.btn-small:hover {
+  background-color: #ddd;
+}
+
+.btn-outline {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: transparent;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  border: 1px solid #555;
+  transition: border-color 0.2s;
+}
+
+.btn-outline:hover {
+  border-color: #fff;
+}
