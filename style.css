@@ -41,6 +41,30 @@ body {
   margin: 0 auto;
 }
 
+.header-socials {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-social-link {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid #333;
+  border-radius: 50%;
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.header-social-link:hover {
+  transform: translateY(-2px);
+  border-color: #666;
+  background-color: #252525;
+}
+
 .brand {
   font-size: 0.95rem;
   font-weight: 600;
@@ -77,8 +101,26 @@ body {
     padding: 20px 20px 60px;
   }
 
+  .header-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 14px;
+  }
+
+  .header-socials {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-header {
+    justify-self: center;
+  }
+
   .hero {
-    margin-top: 64px;
+    margin-top: 44px;
   }
 }
 
@@ -296,10 +338,133 @@ body {
   transform: translateY(-2px);
 }
 
+/* ===== Social links ===== */
+.social-section {
+  overflow: hidden;
+  margin-bottom: 48px;
+  border: 1px solid #252525;
+  border-radius: 12px;
+  background-color: #050505;
+}
+
+.social-heading {
+  padding: 18px 20px 14px;
+  text-align: center;
+}
+
+.social-title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.social-subtitle {
+  margin-top: 8px;
+  color: var(--muted-color);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.social-list {
+  list-style: none;
+  margin: 0 12px;
+  padding: 10px 0;
+  border-top: 1px solid #1c1c1c;
+}
+
+.social-link {
+  display: flex;
+  min-width: 0;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 4px;
+  border-radius: 6px;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.social-link:hover,
+.social-link:focus-visible {
+  background-color: #151515;
+}
+
+.header-social-link:focus-visible,
+.social-link:focus-visible,
+.footer-social-link:focus-visible {
+  outline: 2px solid #a3a3a3;
+  outline-offset: 2px;
+}
+
+.social-name {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.social-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  fill: currentColor;
+}
+
+.social-tag {
+  max-width: 65%;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: #202020;
+  color: #e5e5e5;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.social-list li:first-child .social-tag {
+  background-color: #07351f;
+  color: #54e28b;
+}
+
 /* ===== Footer & button ===== */
 .footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
   text-align: center;
   padding: 40px 20px 60px;
+}
+
+.footer-socials {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.footer-social-link {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #333;
+  border-radius: 50%;
+  background-color: var(--surface-color);
+  color: var(--text-color);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-social-link:hover {
+  transform: translateY(-2px);
+  border-color: #666;
+  background-color: #252525;
 }
 
 .btn {
@@ -323,4 +488,32 @@ body {
 
 .btn:active {
   transform: translateY(0);
+}
+
+@media (max-width: 380px) {
+  .social-heading {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .social-list {
+    margin-right: 8px;
+    margin-left: 8px;
+  }
+
+  .social-link {
+    gap: 6px;
+  }
+
+  .social-name {
+    gap: 7px;
+    font-size: 0.9rem;
+  }
+
+  .social-tag {
+    max-width: 62%;
+    padding-right: 7px;
+    padding-left: 7px;
+    font-size: 0.7rem;
+  }
 }
